@@ -3,7 +3,6 @@ import openai
 import base64
 import io
 
-openai.api_key = os.getenv("OPENAI_API_KEY")
 
 st.title("Alt Text Generator with GPT-4 Vision")
 
@@ -11,6 +10,7 @@ uploaded_file = st.file_uploader("Upload an image", type=["png", "jpg", "jpeg", 
 
 if uploaded_file is not None:
     st.image(uploaded_file, caption="Uploaded Image", use_column_width=True)
+
     image_bytes = uploaded_file.read()
     encoded_image = base64.b64encode(image_bytes).decode()
 
