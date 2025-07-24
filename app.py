@@ -1,8 +1,9 @@
 import streamlit as st
 import openai
 import base64
-import io
 
+# Initialize new OpenAI client
+client = openai.OpenAI()
 
 st.title("Alt Text Generator with GPT-4 Vision")
 
@@ -21,9 +22,9 @@ if uploaded_file is not None:
 
     if st.button("Generate Alt Text"):
         with st.spinner("Generating alt text..."):
-            response = openai.ChatCompletion.create(
+            response = client.chat.completions.create(
                 model="gpt-4o-mini",
-                messages=[{"role": "user", "content": prompt}]
+                messages=[{"role": "user", "content": prompt}],
             )
-            alt_text = response['choices'][0]['message']['content']
+            alt_text = response.choices[0].message.content
             st.text_area("Generated Alt Text", value=alt_text, height=150)
